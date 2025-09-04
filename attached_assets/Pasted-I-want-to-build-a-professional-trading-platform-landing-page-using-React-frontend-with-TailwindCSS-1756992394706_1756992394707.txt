@@ -1,0 +1,44 @@
+I want to build a professional trading platform landing page using React (frontend) with TailwindCSS for styling, and Node.js with Express (backend API). 
+
+### Frontend Requirements:
+- Use React with TailwindCSS.
+- Create a clean, modern, responsive landing page for a blockchain trading platform.
+- Include the following sections:
+  1. **Header/Navbar**: Logo + navigation links (Home, About, Features, Contact, Login/Signup).
+  2. **Hero Section**: 
+     - Bold headline: "Your Trusted Platform for Binary Options, Forex, and Blockchain Investments"
+     - Subtext: "Regulated by CFTC, IFSC, and CySEC. Trade with confidence in blockchain innovation."
+     - Call-to-action buttons: "Get Started" and "Learn More"
+     - Background gradient or crypto-related illustration.
+  3. **Features Section**: 
+     - 3–4 cards highlighting: "Binary Options", "Forex & Spreads", "Blockchain Investments", "Secure & Regulated".
+     - Icons or SVG illustrations for each.
+  4. **About/Our Mission Section**:
+     - Text about being a catalyst for blockchain adoption.
+     - Highlight team expertise in traditional financing & blockchain.
+  5. **Testimonials Section**: 
+     - 2–3 user/client quotes styled with cards.
+  6. **Newsletter Signup Section**:
+     - Input field for email + submit button (connected to backend).
+     - Show success/error messages.
+  7. **Footer**:
+     - Links to Terms, Privacy, Contact, social media icons.
+- Make it responsive (mobile-first, scales up to desktop).
+- Add smooth hover effects and fade-in animations for sections.
+
+### Backend Requirements:
+- Create a Node.js + Express server.
+- Enable CORS for React frontend.
+- Add a `/subscribe` POST endpoint to collect newsletter emails.
+- For now, log emails to the console and return JSON `{ success: true }`.
+- Prepare the server for future integration with a database (MongoDB/Postgres).
+
+### Integration:
+- Connect the frontend newsletter form to the `/subscribe` API.
+- Validate email before submission.
+- Show confirmation or error messages on the frontend.
+
+### Extra:
+- Use Tailwind’s gradients, shadows, and rounded corners for a premium look.
+- Add framer-motion or Tailwind transitions for animations (e.g. fade-in sections, hover scaling buttons).
+- Structure code with `/client` (React frontend) and `/server` (Express backend).
