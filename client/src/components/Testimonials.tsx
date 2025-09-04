@@ -1,5 +1,6 @@
 import { Star } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { motion } from "framer-motion";
 
 const testimonials = [
   {
@@ -26,46 +27,67 @@ export default function Testimonials() {
   return (
     <section className="py-20 bg-muted/30">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16 fade-in">
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
           <h2 className="text-3xl lg:text-5xl font-bold mb-6">
             What Our <span className="gradient-text">Traders</span> Say
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Join thousands of satisfied traders who have transformed their financial future with TradePro.
           </p>
-        </div>
+        </motion.div>
         
         <div className="grid md:grid-cols-3 gap-8">
           {testimonials.map((testimonial, index) => (
-            <Card 
+            <motion.div
               key={index}
-              className="fade-in bg-card rounded-2xl shadow-lg border border-border"
-              data-testid={`testimonial-${index}`}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ 
+                duration: 0.6, 
+                delay: index * 0.2,
+                ease: "easeOut"
+              }}
+              viewport={{ once: true }}
+              whileHover={{ 
+                y: -10,
+                transition: { duration: 0.3 }
+              }}
             >
-              <CardContent className="p-8">
-                <div className="flex items-center mb-6">
-                  <div className="flex text-yellow-400">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-5 h-5 fill-current" />
-                    ))}
+              <Card 
+                className="bg-card rounded-2xl shadow-lg border border-border h-full"
+                data-testid={`testimonial-${index}`}
+              >
+                <CardContent className="p-8">
+                  <div className="flex items-center mb-6">
+                    <div className="flex text-yellow-400">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="w-5 h-5 fill-current" />
+                      ))}
+                    </div>
                   </div>
-                </div>
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  {testimonial.content}
-                </p>
-                <div className="flex items-center">
-                  <img 
-                    src={testimonial.image} 
-                    alt={`${testimonial.name} headshot`} 
-                    className="w-12 h-12 rounded-full mr-4" 
-                  />
-                  <div>
-                    <p className="font-semibold">{testimonial.name}</p>
-                    <p className="text-sm text-muted-foreground">{testimonial.role}</p>
+                  <p className="text-muted-foreground mb-6 leading-relaxed">
+                    {testimonial.content}
+                  </p>
+                  <div className="flex items-center">
+                    <img 
+                      src={testimonial.image} 
+                      alt={`${testimonial.name} headshot`} 
+                      className="w-12 h-12 rounded-full mr-4" 
+                    />
+                    <div>
+                      <p className="font-semibold">{testimonial.name}</p>
+                      <p className="text-sm text-muted-foreground">{testimonial.role}</p>
+                    </div>
                   </div>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </motion.div>
           ))}
         </div>
       </div>

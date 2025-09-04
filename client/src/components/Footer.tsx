@@ -1,4 +1,5 @@
 import { Facebook, Twitter, Linkedin } from "lucide-react";
+import { motion } from "framer-motion";
 
 export default function Footer() {
   const platformLinks = [
@@ -16,7 +17,14 @@ export default function Footer() {
   ];
 
   return (
-    <footer id="contact" className="bg-card border-t border-border py-16">
+    <motion.footer 
+      id="contact" 
+      className="bg-card border-t border-border py-16"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8 }}
+      viewport={{ once: true }}
+    >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-4 gap-8 mb-12">
           <div className="col-span-1 md:col-span-2">
@@ -32,27 +40,33 @@ export default function Footer() {
               Your trusted partner in financial markets. Trade binary options, forex, and blockchain investments with confidence on our regulated platform.
             </p>
             <div className="flex space-x-4">
-              <a 
+              <motion.a 
                 href="#" 
                 className="w-10 h-10 bg-muted rounded-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"
                 data-testid="social-twitter"
+                whileHover={{ scale: 1.1, rotate: 5 }}
+                whileTap={{ scale: 0.95 }}
               >
                 <Twitter className="w-5 h-5" />
-              </a>
-              <a 
+              </motion.a>
+              <motion.a 
                 href="#" 
                 className="w-10 h-10 bg-muted rounded-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"
                 data-testid="social-facebook"
+                whileHover={{ scale: 1.1, rotate: -5 }}
+                whileTap={{ scale: 0.95 }}
               >
                 <Facebook className="w-5 h-5" />
-              </a>
-              <a 
+              </motion.a>
+              <motion.a 
                 href="#" 
                 className="w-10 h-10 bg-muted rounded-lg flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors"
                 data-testid="social-linkedin"
+                whileHover={{ scale: 1.1, rotate: 5 }}
+                whileTap={{ scale: 0.95 }}
               >
                 <Linkedin className="w-5 h-5" />
-              </a>
+              </motion.a>
             </div>
           </div>
           
@@ -94,6 +108,6 @@ export default function Footer() {
           </div>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 }

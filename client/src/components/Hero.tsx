@@ -1,12 +1,17 @@
 import { CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
     <section id="home" className="pt-16 hero-bg min-h-screen flex items-center">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div className="fade-in">
+          <motion.div 
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
             <div className="mb-6">
               <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-primary/10 text-primary border border-primary/20">
                 🏆 Regulated & Trusted Platform
@@ -24,23 +29,38 @@ export default function Hero() {
               Regulated by CFTC, IFSC, and CySEC. Trade with confidence in blockchain innovation with our cutting-edge platform designed for professional traders.
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 mb-8">
-              <Button 
-                size="lg" 
-                className="bg-primary text-primary-foreground px-8 py-4 text-lg font-semibold hover:bg-primary/90 transition-all transform hover:scale-105 shadow-lg hover:shadow-xl"
-                data-testid="button-get-started"
+            <motion.div 
+              className="flex flex-col sm:flex-row gap-4 mb-8"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
-                Get Started
-              </Button>
-              <Button 
-                variant="outline" 
-                size="lg"
-                className="px-8 py-4 text-lg font-semibold transition-all transform hover:scale-105"
-                data-testid="button-learn-more"
+                <Button 
+                  size="lg" 
+                  className="bg-primary text-primary-foreground px-8 py-4 text-lg font-semibold hover:bg-primary/90 transition-all shadow-lg hover:shadow-xl"
+                  data-testid="button-get-started"
+                >
+                  Get Started
+                </Button>
+              </motion.div>
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
-                Learn More
-              </Button>
-            </div>
+                <Button 
+                  variant="outline" 
+                  size="lg"
+                  className="px-8 py-4 text-lg font-semibold transition-all"
+                  data-testid="button-learn-more"
+                >
+                  Learn More
+                </Button>
+              </motion.div>
+            </motion.div>
             
             <div className="flex items-center space-x-6 text-sm text-muted-foreground">
               <div className="flex items-center space-x-2">
@@ -56,9 +76,13 @@ export default function Hero() {
                 <span>Bank-grade Security</span>
               </div>
             </div>
-          </div>
+          </motion.div>
           
-          <div className="fade-in">
+          <motion.div 
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+          >
             <div className="relative">
               <img 
                 src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
@@ -84,7 +108,7 @@ export default function Hero() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
